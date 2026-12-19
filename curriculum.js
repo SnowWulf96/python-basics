@@ -427,6 +427,11 @@ export const lessons = modules.flatMap((module, moduleIndex) => module.lessons.m
 })));
 
 export const exampleInput = { input: 'Sam\n25' };
+export const adversarialCases = [
+  {name:'temperature-boundary', lesson:'if-else', code:lessons.find(l=>l.id==='if-else').exercise.solution.replace('>= 25','> 25')},
+  {name:'minimum-height', lesson:'comparisons', code:lessons.find(l=>l.id==='comparisons').exercise.solution.replace('>= 120','> 120')},
+  {name:'always-free-delivery', lesson:'logic', code:lessons.find(l=>l.id==='logic').exercise.solution.replace('total >= 30 or is_member','total >= 30 or True')}
+];
 
 // Exercise the learner's actual program at boundaries, rather than accepting
 // a branch that only happens to work for the one supplied example.
