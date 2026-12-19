@@ -1,0 +1,14 @@
+{
+  "name": "python-basics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A hands-on introduction to Python, from the first print to small projects.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "test:python": "node scripts/check-python.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
