@@ -18,8 +18,9 @@ export class PythonRunner {
       if (!this.worker) {
         try {
           this.worker = new Worker(new URL('./python-worker.js', import.meta.url), { type: 'module' });
-          this.worker.onmessage = ({ data }) => this.receive(data);
-          this.worker.onerror = () => this.stop('Could not load Python. Check your connection to cdn.jsdelivr.net, then try Run again.');
+          const worker = this.worker;
+          worker.onmessage = ({ data }) => { if (this.worker === worker) this.receive(data); };
+          worker.onerror = () => { if (this.worker === worker) this.stop('Could not load Python. Check your connection to cdn.jsdelivr.net, then try Run again.'); };
         } catch { this.stop('This browser could not start the Python worker. Try a current Firefox, Chrome, Edge, or Safari.'); return; }
       }
       this.worker.postMessage({ id, code, stdin, tests, setup, language });
@@ -36,6 +37,7 @@ export class PythonRunner {
       return;
     }
     const { resolve } = this.pending;
+    if (data.error && !this.ready) { this.worker?.terminate(); this.worker = null; }
     clearTimeout(this.timer);
     this.pending = null;
     this.onState('idle');

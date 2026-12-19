@@ -18,6 +18,8 @@ self.onmessage = async ({ data: { id, code, stdin, tests, setup = '', language =
   };
   try {
     pyodide = await ready;
+    // sqlite3 is a separately packaged standard-library module in this runtime.
+    if (language === 'sql' || /(?:^|\n)\s*(?:import sqlite3|from sqlite3\b)/.test(code + '\n' + setup)) await pyodide.loadPackage('sqlite3');
     self.postMessage({ type: 'ready' });
     self.postMessage({ type: 'running', id });
     const lines = stdin === '' ? [] : stdin.replace(/\r\n/g, '\n').split('\n');
@@ -45,6 +47,11 @@ self.onmessage = async ({ data: { id, code, stdin, tests, setup = '', language =
   } catch (error) {
     self.postMessage({ type: 'result', id, output, truncated, error: error.message });
   } finally {
+    if (globals?.has('connection')) {
+      const connection = globals.get('connection');
+      try { connection.close(); } catch { /* Learner may have closed it already. */ }
+      finally { connection.destroy?.(); }
+    }
     globals?.destroy();
     if (pyodide && oldDirectory) {
       pyodide.FS.chdir(oldDirectory);

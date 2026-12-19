@@ -51,7 +51,10 @@ if (process.env.PYODIDE_MODULE) {
   const {loadPyodide} = await import(process.env.PYODIDE_MODULE);
   const runtime = await loadPyodide({ indexURL: new URL('./',process.env.PYODIDE_MODULE).pathname.replace(/^\/([A-Za-z]:)/,'$1') });
   runtime.globals.set('_check_payload', JSON.stringify(payload));
-  await runtime.runPythonAsync(harness.replace('payload = json.loads(sys.stdin.read())', 'payload = json.loads(_check_payload)'));
+  try {
+    if (payload.some(l => l.language === 'sql')) await runtime.loadPackage('sqlite3');
+    await runtime.runPythonAsync(harness.replace('payload = json.loads(sys.stdin.read())', 'payload = json.loads(_check_payload)'));
+  } catch (error) { console.error(error.message); process.exitCode = 1; }
 } else {
   const result = spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['-c',harness], {input:JSON.stringify(payload), encoding:'utf8'});
   if (result.error) throw result.error;

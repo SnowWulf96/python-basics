@@ -428,6 +428,39 @@ export const lessons = modules.flatMap((module, moduleIndex) => module.lessons.m
 
 export const exampleInput = { input: 'Sam\n25' };
 
+// Exercise the learner's actual program at boundaries, rather than accepting
+// a branch that only happens to work for the one supplied example.
+const rerunWith = `
+import ast as _ast, io as _io, contextlib as _contextlib
+def _rerun_with(**overrides):
+    tree = _ast.parse(__source__)
+    for name, value in overrides.items():
+        for node in tree.body:
+            if isinstance(node, _ast.Assign) and any(isinstance(t, _ast.Name) and t.id == name for t in node.targets):
+                node.value = _ast.Constant(value=value)
+                break
+        else:
+            raise AssertionError("Keep the initial " + name + " assignment so the check can vary it.")
+    namespace = {"__name__": "__main__"}
+    with _contextlib.redirect_stdout(_io.StringIO()):
+        exec(compile(_ast.fix_missing_locations(tree), "boundary_case.py", "exec"), namespace)
+    return namespace
+`;
+lessons.find(l => l.id === 'if-else').exercise.tests += rerunWith + `
+for value, expected in [(14,"cold"),(15,"mild"),(24,"mild"),(25,"hot"),(30,"hot")]:
+    assert _rerun_with(temperature=value)["label"] == expected, "Check the temperature boundaries at 15 and 25."
+`;
+lessons.find(l => l.id === 'logic').exercise.tests += rerunWith + `
+for total_value, member, expected in [(29,False,False),(30,False,True),(0,True,True),(40,True,True)]:
+    assert _rerun_with(total=total_value,is_member=member)["free_delivery"] is expected, "Either membership or a total of at least 30 qualifies."
+`;
+lessons.find(l => l.id === 'comparisons').exercise.tests += rerunWith + `
+for value in [119,120,121]:
+    result = _rerun_with(height=value)
+    assert result["can_ride"] is (value >= 120), "Check the minimum-height boundary."
+    assert result["is_exact_height"] is (value == 120), "Equality is different from at least."
+`;
+
 export const reference = [
   { title: 'Display a value', topic: 'First steps', lesson: 'hello-python', code: 'print("Hello, Python!")', note: 'Text needs matching quotes.' },
   { title: 'Name a value', topic: 'First steps', lesson: 'variables', code: 'name = "Sam"\nscore = 10\nprint(name, score)', note: '= assigns. == compares.' },
