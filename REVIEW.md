@@ -17,8 +17,9 @@ Reviewed the course content, answer validators, code execution lifecycle, saved 
 ## Verification
 
 - Node tests cover curriculum routes, asset imports, malformed storage, persistence, completion ordering, concurrent-run rejection, cancellation, and stale messages.
-- Every one of 24 examples and 24 worked solutions runs successfully in pinned Pyodide 0.27.7; all 24 unfinished starters fail their checks.
-- Three deliberately wrong but runnable programs are rejected: an incorrect temperature boundary, an incorrect height boundary, and a delivery rule that always grants free delivery. This makes 75 execution checks in this repository.
+- Every one of 32 examples and 32 worked solutions runs successfully in pinned Pyodide 0.27.7; all 32 unfinished starters fail their checks.
+- Three deliberately wrong but runnable programs are rejected: an incorrect temperature boundary, an incorrect height boundary, and a delivery rule that always grants free delivery. All 26 reference programs also execute. This makes 125 execution checks in this repository.
+- The automation extension covers explicit paths, CSV/JSON, SQLite connection lifetimes, bound parameters, transactions, command-line arguments, diagnostics, and safe defaults. The final library run includes all eight extension lessons and packages their imported source file.
 - Live browser checks covered example output, rejection of an unfinished challenge, acceptance of a correct answer, quiz gating, lesson completion, and persistence after reload.
 - Additional live checks covered Stop and subsequent execution, mobile layout, and the companion course's SQL execution and mobile lesson navigation.
 - GitHub's native checks and Pages publication were verified. An initial account-level billing restriction was resolved by a successful retry; no paid services were enabled.

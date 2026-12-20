@@ -1,4 +1,5 @@
 // Original course material. Every lesson has a runnable example and a checked exercise.
+import { createAutomationModules } from './automation-lessons.js';
 const quiz = (question, options, correct, explanation) => ({ question, options, correct, explanation });
 const lesson = (id, title, minutes, intro, paragraphs, analogy, takeaways, gotcha, example, steps, exercise, question) =>
   ({ id, title, minutes, intro, paragraphs, analogy, takeaways, gotcha, example, steps, exercise, quiz: question });
@@ -422,6 +423,7 @@ export const modules = [
   }
 ];
 
+modules.push(...createAutomationModules(lesson,exercise,quiz));
 export const lessons = modules.flatMap((module, moduleIndex) => module.lessons.map((item, indexInModule) => ({
   ...item, moduleId: module.id, moduleTitle: module.title, moduleIndex, indexInModule, color: module.color
 })));
@@ -486,3 +488,4 @@ export const reference = [
   { title: 'Read and write text', topic: 'Everyday Python', lesson: 'files', code: 'with open("notes.txt", "w", encoding="utf-8") as file:\n    file.write("Hello!")\nwith open("notes.txt", encoding="utf-8") as file:\n    print(file.read())', note: 'Here files exist only in a temporary folder for this run.' },
   { title: 'Work with JSON', topic: 'Everyday Python', lesson: 'modules', code: 'import json\ntext = json.dumps({"score": 5})\nprint(json.loads(text)["score"])', note: 'dumps makes JSON text; loads reads it.' }
 ];
+reference.push(...lessons.filter(item=>['file-automation','database-automation','reliable-automation'].includes(item.moduleId)).map(item=>({title:item.title,topic:item.moduleTitle,lesson:item.id,code:item.example,note:item.gotcha})));

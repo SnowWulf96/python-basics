@@ -1,5 +1,5 @@
 import * as curriculum from '../curriculum.js';
-const { lessons, exampleInput, adversarialCases = [] } = curriculum;
+const { lessons, exampleInput, adversarialCases = [], reference = [] } = curriculum;
 import { spawnSync } from 'node:child_process';
 
 const harness = `
@@ -53,12 +53,13 @@ const payload = lessons.map(l => ({id:l.id, example:l.example, solution:l.exerci
 for (const item of adversarialCases) {
   payload.push({...payload.find(l => l.id === item.lesson), id:`adversarial:${item.name}`, counterexample:item.code, modes:['counterexample']});
 }
+for (const item of reference) payload.push({id:`reference:${item.lesson}`,example:item.playgroundCode || item.code,example_input:item.input || '',setup:'',language:'python',modes:['example']});
 if (process.env.PYODIDE_MODULE) {
   const {loadPyodide} = await import(process.env.PYODIDE_MODULE);
   const runtime = await loadPyodide({ indexURL: new URL('./',process.env.PYODIDE_MODULE).pathname.replace(/^\/([A-Za-z]:)/,'$1') });
   runtime.globals.set('_check_payload', JSON.stringify(payload));
   try {
-    if (payload.some(l => l.language === 'sql')) await runtime.loadPackage('sqlite3');
+    if (payload.some(l => l.language === 'sql' || /import sqlite3/.test((l.example||'')+'\n'+(l.solution||'')+'\n'+(l.setup||'')))) await runtime.loadPackage('sqlite3');
     await runtime.runPythonAsync(harness.replace('payload = json.loads(sys.stdin.read())', 'payload = json.loads(_check_payload)'));
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 } else {

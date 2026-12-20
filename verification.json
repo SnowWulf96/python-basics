@@ -1,0 +1,10 @@
+{
+  "slug": "python-basics",
+  "lessons": 32,
+  "modules": 11,
+  "nodeTests": 5,
+  "executionChecks": 125,
+  "sourceHash": "ec82f18b259939e2367d59094ea99500d89d1b5f46b8fd320967fa23cb4d4518",
+  "status": "passed",
+  "runtime": "Pyodide 0.27.7"
+}

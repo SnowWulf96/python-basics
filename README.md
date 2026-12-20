@@ -4,7 +4,9 @@ A beginner course inspired by the step-by-step format of [DB Basics](https://tom
 
 **Learn here: https://snowwulf96.github.io/python-basics/**
 
-24 lessons across eight modules: first steps, values, decisions, collections, loops, functions, everyday Python, and three small projects. Each lesson includes a runnable example, a walkthrough, a checked challenge, hints, a worked solution, and a quiz. There is also a playground, searchable cheat sheet, and downloadable code.
+[Explore every course in the learning hub](https://snowwulf96.github.io/data-learning-hub/).
+
+32 lessons across eleven modules: first steps, values, decisions, collections, loops, functions, everyday Python, three small projects, file automation, database automation, and reliable scripting. The extension covers pathlib batches, CSV, JSON, SQLite connections, bound SQL parameters, transactions, argparse, diagnostics, and safe defaults. Each lesson includes a runnable example, a walkthrough, a checked challenge, hints, a worked solution, and a quiz. There is also a playground, searchable cheat sheet, and downloadable code.
 
 ## Learn
 
