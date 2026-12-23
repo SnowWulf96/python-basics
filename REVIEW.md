@@ -1,35 +1,23 @@
 # Adversarial review
 
-Reviewed the course content, answer validators, code execution lifecycle, saved progress, navigation, accessibility, and GitHub Pages deployment.
+34 lessons, 39 optional concept guides, 147 execution checks, and 10 engine/metadata tests passed. The current counts and source hashes are recorded in [verification.json](verification.json).
 
 ## Findings addressed
 
-- Practice checks referenced `__source__` without the worker supplying it. The worker now supplies the actual learner source, including for AST checks.
-- A solution could pass some decision exercises by matching only the supplied example. Temperature, height, and delivery-rule checks now rerun the actual program at boundary and alternate values.
-- Answering a quiz or completing a lesson rebuilt the entire editor and cleared visible output. Those actions now update their own controls and preserve the workbench.
-- The skip link changed the hash to a nonexistent route. It now focuses the current main content without changing routes.
-- Old worker events could affect a replacement worker. Events are now accepted only from the current worker, with matching request identifiers.
-- Browser storage may contain invalid JSON, stale lesson IDs, duplicate entries, or unsuitable field types. Progress is validated and storage failure leaves the course usable with a visible notice.
-- Infinite loops need a usable escape. Python runs in a separate worker; Stop terminates it, and execution has a 15-second timeout after loading.
-- sqlite3 is packaged separately in the pinned browser runtime. It is loaded explicitly for SQL or SQLite examples, and connections are closed between runs.
-- GitHub Actions emitted deprecated-runtime warnings. Official current action releases were checked and the workflow was updated.
+- Related string methods are taught together in one useful lesson. F-strings and indexes/slices get focused explanations; individual method calls do not get separate lessons.
+- Linked guides explain floor division, negative flooring, remainders, powers, quotes, expressions, indexes, method receivers, arguments, returned values, chaining, mutation, and nested calls using course examples and primary Python documentation.
+- Input is echoed after its prompt. The conversion exercise shows Kilometers: 2.5, then 2500.0 on the next line. The prompt comes from input(); the result comes from print(). UTF-8 output is decoded across split writes.
+- Visiting a guide and returning preserves the exercise mode, edited code, program input, and displayed output. Definitions remain optional rather than expanding into the lesson.
+- Validators receive the actual learner source. Boundary checks rerun programs with alternate inputs. Runnable wrong programs include hardcoded method results and an incorrect slice stop.
+- Quizzes and completion preserve editor output. Editing code invalidates a previous pass. Storage validates malformed JSON, stale IDs, duplicates, and unsuitable values.
+- Skip navigation focuses the current content. Worker cancellation, timeout, concurrent requests, and stale messages are checked. SQLite is loaded explicitly and temporary data is cleared between runs.
 
-## Verification
+## Verification scope
 
-- Node tests cover curriculum routes, asset imports, malformed storage, persistence, completion ordering, concurrent-run rejection, cancellation, and stale messages.
-- Every one of 32 examples and 32 worked solutions runs successfully in pinned Pyodide 0.27.7; all 32 unfinished starters fail their checks.
-- Three deliberately wrong but runnable programs are rejected: an incorrect temperature boundary, an incorrect height boundary, and a delivery rule that always grants free delivery. All 26 reference programs also execute. The original release recorded 125 execution checks.
-- The automation extension covers explicit paths, CSV/JSON, SQLite connection lifetimes, bound parameters, transactions, command-line arguments, diagnostics, and safe defaults. The final library run includes all eight extension lessons and packages their imported source file.
-- Live browser checks covered example output, rejection of an unfinished challenge, acceptance of a correct answer, quiz gating, lesson completion, and persistence after reload.
-- Additional live checks covered Stop and subsequent execution, mobile layout, and the companion course's SQL execution and mobile lesson navigation.
-- GitHub's native checks and Pages publication were verified. An initial account-level billing restriction was resolved by a successful retry; no paid services were enabled.
+All 34 examples and 34 solutions execute under pinned Pyodide 0.27.7, and all 34 unfinished starters are rejected. Five authored runnable wrong programs are rejected. The 26 standalone reference programs execute. Fourteen guide programs produce exactly the displayed output. Together these are 147 curriculum checks. Ten Node tests cover execution lifecycle, input/output handling, storage, metadata, and guide links.
+
+Browser review covers all lesson and guide routes, mobile layout, linked guide returns with edited code/output, a correct practice run, and the input prompt display. Publication evidence and the wider role review are in the [central review](https://github.com/SnowWulf96/data-learning-hub/blob/main/REVIEW.md).
 
 ## Limits
 
-Exercise validators teach and catch common mistakes; they are not proof of correctness for arbitrary Python. Progress is browser-local. Runtime loading needs internet. The exercises run in an educational environment rather than a security sandbox. Desktop and mobile browser checks should be repeated after substantial UI changes.
-
-## Beginner clarity and input display
-
-All 32 lessons have linked prerequisite explanations and official further reading. The glossary contains 39 concepts, with 14 additional Python programs whose displayed outputs are checked exactly, including negative floor division, remainder, string interpolation, indexing, method calls, chaining, and input conversion. The current run passed 139 execution checks and seven Node tests.
-
-The runner uses UTF-8 write handlers and echoes supplied input after its prompt. Regression checks cover prompt/input/result order, empty input lines, split Unicode output, and actual pinned Pyodide output. Browser verification confirmed the conversion challenge passes, the prompt and result appear on separate lines, and glossary search finds chaining.
+Exercise checks establish the stated teaching contracts, not correctness of arbitrary Python. Progress stays in this browser and does not sync. The runtime download needs internet. The runner is educational and is not a security boundary for untrusted code. No external cloud or directory administration was executed.

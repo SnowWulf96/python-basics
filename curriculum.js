@@ -1,5 +1,6 @@
 // Original course material. Every lesson has a runnable example and a checked exercise.
 import { createAutomationModules } from './automation-lessons.js';
+import { addBiteSizeLessons } from './beginner-lessons.js';
 const quiz = (question, options, correct, explanation) => ({ question, options, correct, explanation });
 const lesson = (id, title, minutes, intro, paragraphs, analogy, takeaways, gotcha, example, steps, exercise, question) =>
   ({ id, title, minutes, intro, paragraphs, analogy, takeaways, gotcha, example, steps, exercise, quiz: question });
@@ -76,23 +77,21 @@ export const modules = [
           ['Calculate the cost of all three notebooks first.', 'Use price * quantity - discount.']),
         quiz('What does 10 % 3 return?', ['3', '1', '3.333'], 1, 'Three fits into ten three times, with a remainder of one.')),
 
-      lesson('strings', 'Make text work for you', 9,
+      lesson('strings', 'Build messages with f-strings', 10,
         'Join, tidy, and format the words in your program.',
-        ['A string is a sequence of characters. <code>len(text)</code> counts them. Methods such as <code>text.strip()</code>, <code>text.lower()</code>, and <code>text.upper()</code> return new strings with useful changes.',
-         'Single and double quotes both make ordinary text: <code>\'Hello, {name}!\'</code> keeps the braces and the word name as written. Put <code>f</code> before the opening quote to make an f-string: with <code>name = "Sam"</code>, <code>f\'Hello, {name}!\'</code> becomes <code>Hello, Sam!</code>. Python evaluates the code inside the braces when it builds that string.',
-         'In <code>name.strip()</code>, the value being worked on is before the dot, the method name is after it, and parentheses call that method. <code>name.strip().title()</code> runs strip first and then runs title on its returned string. You can also write <code>"  sam  ".strip()</code>; the value before the dot need not be a variable. These string methods return new strings, so assign the result to keep it.',
-         'An index is a numbered position. In <code>"Sam"</code>, index 0 is S, index 1 is a, and index 2 is m. <code>clean_name[0]</code> selects its first character. The number of characters is 3, but the final non-negative index is 2.'],
+        ['Single and double quotes both make ordinary text. <code>\'Hello, {name}!\'</code> keeps the braces and name as written. Add <code>f</code> before the quote to make an f-string: if name is Sam, <code>f\'Hello, {name}!\'</code> becomes Hello, Sam!.',
+         'Python evaluates the expression inside each pair of braces when building the message. In the example, the methods from the previous lesson tidy the name first, then the f-string inserts it. Open a linked concept guide if a word or symbol is unfamiliar.'],
         'An f-string is a message with spaces reserved for values you will fill in.',
-        ['String methods return new strings.', 'f"...{value}..." inserts a value into text.', 'Character indexes start at zero.'],
+        ['Single and double quotes can both make strings.','f"...{value}..." inserts a value into text.','Without the f, braces remain ordinary text.'],
         'Calling name.strip() does not change name. Assign the result: name = name.strip().',
-        'name = "  alex  "\nclean_name = name.strip().title()\nmessage = f"Hello, {clean_name}!"\nprint(message)\nprint(len(clean_name))\nprint(clean_name[0])\n',
-        ['strip() removes whitespace at the ends; title() capitalises the name.', 'The f-string inserts Alex into the greeting.', 'Alex has four characters, and character 0 is A.'],
+        'name = "  alex  "\nclean_name = name.strip().title()\nmessage = f"Hello, {clean_name}!"\nprint(message)\nprint("Hello, {clean_name}!")\n',
+        ['The methods tidy the sample name to Alex.','The f-string inserts Alex into the greeting.','The ordinary string prints its braces and the name clean_name literally.'],
         exercise('Tidy the name with strip() and title(). Store it in clean_name. Make message equal "Hello, Sam!" using that name, then print message.',
           'name = "  sam  "\nclean_name = name\nmessage = ""\nprint(message)\n',
           'name = "  sam  "\nclean_name = name.strip().title()\nmessage = f"Hello, {clean_name}!"\nprint(message)\n',
           'assert clean_name == "Sam", "Remove the outer spaces and capitalise Sam."\nassert message == "Hello, Sam!", "Build the greeting using clean_name."\nassert __output__.strip() == message, "Print message."',
           ['You can chain methods: name.strip().title().', 'Put clean_name inside braces in an f-string.']),
-        quiz('What is the first character of "Python" at index 0?', ['P', 'y', 'n'], 0, 'Python sequences start counting positions at zero.')),
+        quiz('What does the f in f"Hello, {name}!" enable?', ['Inserting the value of name into the text','Saving a file','Removing all spaces'],0,'The f-string evaluates expressions in braces; an ordinary string keeps those characters as text.')),
 
       lesson('input', 'Ask a question', 9,
         'Let the person using your program provide a value.',
@@ -426,6 +425,7 @@ export const modules = [
   }
 ];
 
+addBiteSizeLessons(modules,lesson,exercise,quiz);
 modules.push(...createAutomationModules(lesson,exercise,quiz));
 export const lessons = modules.flatMap((module, moduleIndex) => module.lessons.map((item, indexInModule) => ({
   ...item, moduleId: module.id, moduleTitle: module.title, moduleIndex, indexInModule, color: module.color
@@ -435,7 +435,9 @@ export const exampleInput = { input: 'Sam\n25' };
 export const adversarialCases = [
   {name:'temperature-boundary', lesson:'if-else', code:lessons.find(l=>l.id==='if-else').exercise.solution.replace('>= 25','> 25')},
   {name:'minimum-height', lesson:'comparisons', code:lessons.find(l=>l.id==='comparisons').exercise.solution.replace('>= 120','> 120')},
-  {name:'always-free-delivery', lesson:'logic', code:lessons.find(l=>l.id==='logic').exercise.solution.replace('total >= 30 or is_member','total >= 30 or True')}
+  {name:'always-free-delivery', lesson:'logic', code:lessons.find(l=>l.id==='logic').exercise.solution.replace('total >= 30 or is_member','total >= 30 or True')},
+  {name:'method-result-hardcoded',lesson:'string-methods',code:'text = "  hELLo  "\ntidy = "hello"\nprint(tidy)\n'},
+  {name:'slice-includes-stop',lesson:'indexes-slices',code:'word = "Python"\nfirst = word[0]\nlast = word[-1]\nmiddle = word[1:5]\nprint(first)\nprint(last)\nprint(middle)\n'}
 ];
 
 // Exercise the learner's actual program at boundaries, rather than accepting

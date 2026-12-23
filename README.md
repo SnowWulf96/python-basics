@@ -6,9 +6,9 @@ A beginner course inspired by the step-by-step format of [DB Basics](https://tom
 
 [Explore every course in the learning hub](https://snowwulf96.github.io/data-learning-hub/).
 
-32 lessons across eleven modules: first steps, values, decisions, collections, loops, functions, everyday Python, three small projects, file automation, database automation, and reliable scripting. The extension covers pathlib batches, CSV, JSON, SQLite connections, bound SQL parameters, transactions, argparse, diagnostics, and safe defaults. Each lesson includes a runnable example, a walkthrough, a checked challenge, hints, a worked solution, and a quiz. There is also a playground, searchable cheat sheet, and downloadable code.
+34 lessons across eleven modules: first steps, values, decisions, collections, loops, functions, everyday Python, three small projects, file automation, database automation, and reliable scripting. The extension covers pathlib batches, CSV, JSON, SQLite connections, bound SQL parameters, transactions, argparse, diagnostics, and safe defaults. Each lesson includes a runnable example, a walkthrough, a checked challenge, hints, a worked solution, and a quiz. There is also a playground, searchable cheat sheet, and downloadable code.
 
-Each lesson includes prerequisite explanations, concrete examples, and official further reading. The searchable cheat sheet also contains 39 plain-language concept definitions, including floor division, remainders, powers, quotation marks, f-strings, indexes, slices, method calls, chaining, returned values, and nested calls.
+Each lesson links to optional concept guides with concrete examples and official further reading. The searchable cheat sheet contains 39 guides, including floor division, remainders, powers, quotation marks, f-strings, indexes, slices, method calls, chaining, returned values, and nested calls.
 
 ## Learn
 
@@ -33,7 +33,7 @@ npm run build
 
 Open the printed local URL, normally http://127.0.0.1:4173. Serve over HTTP rather than opening index.html as a file. The build copies the public assets into `dist/`. Hash routes and relative assets work under the GitHub Pages repository path.
 
-Lesson content is in `curriculum.js`. Site metadata is in `course.js`. Exercise checks use Python assertions against the learner's namespace and captured output. They provide teaching feedback, not proof that every possible implementation is correct. `test:python` runs every example and solution and ensures every unfinished starter fails its checks. Node tests cover progress validation, curriculum routes, asset imports, and worker lifecycle.
+Lesson content is in `curriculum.js` and its imported lesson files. Concept guides are in `concepts.js`. Site metadata is in `course.js`. Exercise checks use Python assertions against the learner's namespace and captured output. They provide teaching feedback, not proof that every possible implementation is correct. `test:python` runs every example and solution and ensures every unfinished starter fails its checks. Node tests cover progress validation, curriculum routes, asset imports, and worker lifecycle.
 
 ## Deploy
 

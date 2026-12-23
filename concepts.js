@@ -124,8 +124,8 @@ export const concepts = [
     "example": "word[0] gets the first character, word[1] the second, and word[-1] the last. len(word) counts six characters, but the last non-negative index is 5. Asking for word[6] raises IndexError.",
     "reading": "https://docs.python.org/3/tutorial/introduction.html#text",
     "lessons": [
-      "strings",
-      "lists"
+      "lists",
+      "indexes-slices"
     ],
     "code": "word = \"Python\"\nprint(word[0])\nprint(word[1])\nprint(word[-1])\nprint(len(word))\ntry:\n    print(word[6])\nexcept IndexError:\n    print(\"There is no character at index 6\")\n",
     "output": "P\ny\nn\n6\nThere is no character at index 6\n"
@@ -138,7 +138,8 @@ export const concepts = [
     "example": "name.strip() removes whitespace at the ends of the text. \"  Sam  \".strip() works directly on quoted text. A standalone function such as len(name) instead receives the value inside its parentheses. Writing name.strip without () gets the method itself, rather than calling it.",
     "reading": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
     "lessons": [
-      "strings"
+      "strings",
+      "string-methods"
     ],
     "code": "name = \"  sam  \"\nprint(name.strip())\nprint(\"  Sam  \".strip())\nprint(len(name))\nprint(name.replace(\"sam\", \"Jo\").strip())\n",
     "output": "sam\nSam\n7\nJo\n"
@@ -151,7 +152,8 @@ export const concepts = [
     "example": "name.strip().title() is equivalent here to tidy = name.strip(), followed by clean_name = tidy.title(). Order matters, and a later method must be supported by the value the previous call returned.",
     "reading": "https://docs.python.org/3/library/stdtypes.html#string-methods",
     "lessons": [
-      "strings"
+      "strings",
+      "string-methods"
     ],
     "code": "name = \"  sam  \"\ntidy = name.strip()\nclean_name = tidy.title()\nprint(tidy)\nprint(clean_name)\nprint(name.strip().title())\nprint(name == \"  sam  \")\n",
     "output": "sam\nSam\nSam\nTrue\n"
@@ -250,8 +252,8 @@ export const concepts = [
     "example": "\"Python\"[1:4] selects indexes 1, 2, and 3, so it is \"yth\". \"Python\"[:2] is \"Py\". \"Python\"[2:] is \"thon\".",
     "reading": "https://docs.python.org/3/tutorial/introduction.html#text",
     "lessons": [
-      "strings",
-      "lists"
+      "lists",
+      "indexes-slices"
     ],
     "code": "word = \"Python\"\nprint(word[1:4])\nprint(word[:2])\nprint(word[2:])\n",
     "output": "yth\nPy\nthon\n"

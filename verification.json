@@ -1,10 +1,25 @@
 {
   "slug": "python-basics",
-  "lessons": 32,
+  "lessons": 34,
   "modules": 11,
-  "nodeTests": 7,
-  "executionChecks": 139,
-  "sourceHash": "df56ad02d915d5651235104f8018a0c345a4a3904e4ccab6b38fdadbaca1bcf6",
+  "nodeTests": 10,
+  "executionChecks": 147,
+  "sourceHash": "20fde67770a2a91e83f847e10a7420f46ad495e82f28a84aa73c32ac6f6b97d9",
+  "fileHashes": {
+    "app.js": "598b3a6f71a9853b782a94b31b89b2634e69dc234338f76011969bbb3b0c0c1f",
+    "automation-lessons.js": "c0fe3886f5800c9962e6dab1c51234201615731d1ef8ec1f89b90b610c79dc1a",
+    "beginner-lessons.js": "889967a816169649449c12e3706046c05726d65618d1e648fcc1060206556b34",
+    "concepts.js": "6ae4a8989a3daeb0367f056fae92ef941a5e145983093fca32ede8db8fe9ed99",
+    "course.js": "14d6403e948aaf4414ae149c4b544ea41cd55f3549351e260414f308e7ed197a",
+    "curriculum.js": "20fde67770a2a91e83f847e10a7420f46ad495e82f28a84aa73c32ac6f6b97d9",
+    "index.html": "62271d414895ce58077bdfb918f5840ea83b01a86718ffb18002f0fc830428b6",
+    "learning-notes.js": "00eca98d01c1537a8068a5066de51435368c535c5f468567900ca26604cf4615",
+    "progress.js": "a3f350951ce73f2e0675654fb5562cee84be7bf38635f8633d46b43530c37721",
+    "python-worker.js": "cdf48d4afc4bfd14d6f77e241e86f54414ef6f55a749867c15b4ae216b1f9fe4",
+    "runner.js": "2b610c2105791262066fe0cfcb54d2020a8708065a77cf419fd78c7a1cf6b276",
+    "styles.css": "d67210195031f6b843a1d8bbdfdf3d25cf65e006022aa73675d78a68489d64a4",
+    "terminal-io.js": "ff6320a9ec8bbb2e6e35f69e774fb532381a97f43d64ab1bef72c4a53279ca50"
+  },
   "status": "passed",
   "runtime": "Pyodide 0.27.7"
 }
