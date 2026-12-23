@@ -1,4 +1,5 @@
 import * as curriculum from '../curriculum.js';
+import {concepts} from '../concepts.js';
 const { lessons, exampleInput, adversarialCases = [], reference = [] } = curriculum;
 import { spawnSync } from 'node:child_process';
 
@@ -14,7 +15,9 @@ for lesson in payload:
         inputs = iter(lesson['example_input' if mode == 'example' else 'input'].splitlines())
         def read_input(prompt=''):
             print(prompt, end='')
-            return next(inputs)
+            value = next(inputs)
+            print(value)
+            return value
         namespace['input'] = read_input
         old = os.getcwd()
         with tempfile.TemporaryDirectory() as directory:
@@ -32,6 +35,8 @@ for lesson in payload:
                         exec(compile(code, 'your_code.py', 'exec'), namespace)
                 namespace['__output__'] = output.getvalue()
                 stage = 'check'
+                if 'expected_output' in lesson:
+                    assert output.getvalue() == lesson['expected_output'], 'The displayed example output does not match the program.'
                 if mode != 'example':
                     exec(compile(lesson['tests'], 'practice_check.py', 'exec'), namespace)
                 if mode in ('starter', 'counterexample'):
@@ -54,6 +59,7 @@ for (const item of adversarialCases) {
   payload.push({...payload.find(l => l.id === item.lesson), id:`adversarial:${item.name}`, counterexample:item.code, modes:['counterexample']});
 }
 for (const item of reference) payload.push({id:`reference:${item.lesson}`,example:item.playgroundCode || item.code,example_input:item.input || '',setup:'',language:'python',modes:['example']});
+for (const item of concepts.filter(term=>term.code)) payload.push({id:`concept:${item.id}`,example:item.code,example_input:item.input||'',expected_output:item.output,setup:'',language:'python',modes:['example']});
 if (process.env.PYODIDE_MODULE) {
   const {loadPyodide} = await import(process.env.PYODIDE_MODULE);
   const runtime = await loadPyodide({ indexURL: new URL('./',process.env.PYODIDE_MODULE).pathname.replace(/^\/([A-Za-z]:)/,'$1') });

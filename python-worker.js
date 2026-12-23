@@ -1,5 +1,6 @@
 // Pinned runtime, loaded only when the learner runs their first program.
 import { loadPyodide } from 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.mjs';
+import {terminalIO} from './terminal-io.js';
 
 const ready = loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/' });
 const OUTPUT_LIMIT = 12_000;
@@ -13,8 +14,8 @@ self.onmessage = async ({ data: { id, code, stdin, tests, setup = '', language =
   const directory = `/home/pyodide/run-${id}`;
   const append = text => {
     const remaining = OUTPUT_LIMIT - output.length;
-    if (remaining > 0) output += (text + '\n').slice(0, remaining);
-    if (text.length + 1 > remaining) truncated = true;
+    if (remaining > 0) output += text.slice(0, remaining);
+    if (text.length > remaining) truncated = true;
   };
   try {
     pyodide = await ready;
@@ -23,10 +24,10 @@ self.onmessage = async ({ data: { id, code, stdin, tests, setup = '', language =
     self.postMessage({ type: 'ready' });
     self.postMessage({ type: 'running', id });
     const lines = stdin === '' ? [] : stdin.replace(/\r\n/g, '\n').split('\n');
-    let inputIndex = 0;
-    pyodide.setStdout({ batched: append });
-    pyodide.setStderr({ batched: append });
-    pyodide.setStdin({ stdin: () => inputIndex < lines.length ? lines[inputIndex++] : null });
+    const terminal=terminalIO(lines,append);
+    pyodide.setStdout(terminal.stdout);
+    pyodide.setStderr(terminal.stderr);
+    pyodide.setStdin(terminal.stdin);
     oldDirectory = pyodide.FS.cwd();
     pyodide.FS.mkdirTree(directory);
     pyodide.FS.chdir(directory);

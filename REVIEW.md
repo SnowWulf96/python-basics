@@ -18,7 +18,7 @@ Reviewed the course content, answer validators, code execution lifecycle, saved 
 
 - Node tests cover curriculum routes, asset imports, malformed storage, persistence, completion ordering, concurrent-run rejection, cancellation, and stale messages.
 - Every one of 32 examples and 32 worked solutions runs successfully in pinned Pyodide 0.27.7; all 32 unfinished starters fail their checks.
-- Three deliberately wrong but runnable programs are rejected: an incorrect temperature boundary, an incorrect height boundary, and a delivery rule that always grants free delivery. All 26 reference programs also execute. This makes 125 execution checks in this repository.
+- Three deliberately wrong but runnable programs are rejected: an incorrect temperature boundary, an incorrect height boundary, and a delivery rule that always grants free delivery. All 26 reference programs also execute. The original release recorded 125 execution checks.
 - The automation extension covers explicit paths, CSV/JSON, SQLite connection lifetimes, bound parameters, transactions, command-line arguments, diagnostics, and safe defaults. The final library run includes all eight extension lessons and packages their imported source file.
 - Live browser checks covered example output, rejection of an unfinished challenge, acceptance of a correct answer, quiz gating, lesson completion, and persistence after reload.
 - Additional live checks covered Stop and subsequent execution, mobile layout, and the companion course's SQL execution and mobile lesson navigation.
@@ -27,3 +27,9 @@ Reviewed the course content, answer validators, code execution lifecycle, saved 
 ## Limits
 
 Exercise validators teach and catch common mistakes; they are not proof of correctness for arbitrary Python. Progress is browser-local. Runtime loading needs internet. The exercises run in an educational environment rather than a security sandbox. Desktop and mobile browser checks should be repeated after substantial UI changes.
+
+## Beginner clarity and input display
+
+All 32 lessons have linked prerequisite explanations and official further reading. The glossary contains 39 concepts, with 14 additional Python programs whose displayed outputs are checked exactly, including negative floor division, remainder, string interpolation, indexing, method calls, chaining, and input conversion. The current run passed 139 execution checks and seven Node tests.
+
+The runner uses UTF-8 write handlers and echoes supplied input after its prompt. Regression checks cover prompt/input/result order, empty input lines, split Unicode output, and actual pinned Pyodide output. Browser verification confirmed the conversion challenge passes, the prompt and result appear on separate lines, and glossary search finds chaining.
